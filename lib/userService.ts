@@ -25,7 +25,8 @@ export class UserService {
       const normalizedNickname = nickname.toLowerCase().trim();
       const q = query(
         collection(db, this.COLLECTION_NAME),
-        where('nickname', '==', normalizedNickname)
+        where('nickname', '==', normalizedNickname),
+        limit(excludeUid ? 2 : 1)
       );
 
       const querySnapshot = await getDocs(q);
